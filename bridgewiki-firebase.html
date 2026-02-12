@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>브릿지위키 - BridgeWiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5f7d;
+            --primary-dark: #1a3a4d;
+            --accent: #e67e22;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #dfe6e9;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --success: #27ae60;
+            --danger: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 8px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 95, 125, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.4rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr 280px;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            font-family: 'Noto Serif KR', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 0.5rem 0;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: var(--bg);
+            color: var(--primary);
+            padding-left: 1rem;
+        }
+
+        .main-content {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px var(--shadow);
+            min-height: 600px;
+        }
+
+        .article-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .article-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2.2rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .article-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .article-content h2 {
+            font-family: 'Noto Serif KR', serif;
+            color: var(--primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .article-content h3 {
+            font-family: 'Noto Serif KR', serif;
+            color: var(--text);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1rem;
+        }
+
+        .article-content a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .article-content a:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        .info-panel {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .info-panel h3 {
+            font-family: 'Noto Serif KR', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-tag {
+            background: var(--bg);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .recent-changes {
+            list-style: none;
+        }
+
+        .recent-changes li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .recent-changes li:last-child {
+            border-bottom: none;
+        }
+
+        .recent-changes a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .recent-changes a:hover {
+            color: var(--primary);
+        }
+
+        .recent-time {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        .editor {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .editor.active {
+            display: block;
+        }
+
+        .editor textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .editor textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h2 {
+            font-family: 'Noto Serif KR', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .welcome-screen h1 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-screen p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar, .info-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            display: none;
+            animation: slideIn 0.3s ease;
+            z-index: 3000;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .username-display {
+            color: var(--primary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo" onclick="showWelcome()">
+                <div class="logo-icon">BW</div>
+                브릿지위키
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="문서 검색..." onkeyup="searchArticles(event)">
+            </div>
+            <div class="user-controls">
+                <div id="authButtons">
+                    <button class="btn btn-outline" onclick="showLogin()">로그인</button>
+                    <button class="btn btn-primary" onclick="showSignup()">회원가입</button>
+                </div>
+                <div id="userInfo" class="user-info" style="display: none;">
+                    <span class="username-display" id="usernameDisplay"></span>
+                    <button class="btn btn-primary" onclick="createNewArticle()">새 문서</button>
+                    <button class="btn btn-outline" onclick="logout()">로그아웃</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>탐색</h3>
+            <ul>
+                <li><a onclick="showWelcome()">대문</a></li>
+                <li><a onclick="showRecentChanges()">최근 변경</a></li>
+                <li><a onclick="showAllArticles()">모든 문서</a></li>
+                <li><a onclick="showCategories()">카테고리</a></li>
+                <li><a onclick="showActivityLogs()">활동 로그</a></li>
+            </ul>
+
+            <h3 style="margin-top: 2rem;">도구</h3>
+            <ul>
+                <li><a onclick="showRandomArticle()">임의 문서</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <div class="welcome-screen">
+                <h1>브릿지위키에 오신 것을 환영합니다</h1>
+                <p>모두가 함께 만들어가는 지식의 다리</p>
+                <button class="btn btn-primary" onclick="showSignup()" style="font-size: 1.1rem; padding: 0.8rem 2rem;">시작하기</button>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📝 문서 작성</h3>
+                        <p>쉽고 직관적한 위키 문법으로 문서를 작성하세요</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔍 강력한 검색</h3>
+                        <p>원하는 정보를 빠르게 찾아보세요</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏷️ 카테고리</h3>
+                        <p>주제별로 체계적으로 정리된 지식</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>☁️ 실시간 동기화</h3>
+                        <p>Firebase로 모든 사용자와 실시간 공유</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="info-panel">
+            <h3>카테고리</h3>
+            <div class="category-list" id="categoryList">
+                <span class="category-tag">일반</span>
+            </div>
+
+            <h3>최근 변경</h3>
+            <ul class="recent-changes" id="recentChanges">
+                <li>데이터를 불러오는 중...</li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>로그인</h2>
+            <div class="form-group">
+                <label>이메일</label>
+                <input type="email" id="loginEmail" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label>비밀번호</label>
+                <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('loginModal')">취소</button>
+                <button class="btn btn-primary" onclick="login()">로그인</button>
+            </div>
+            <p style="margin-top: 1rem; text-align: center; color: var(--text-light);">
+                계정이 없으신가요? <a href="#" onclick="showSignup(); return false;" style="color: var(--primary);">회원가입</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <h2>회원가입</h2>
+            <div class="form-group">
+                <label>이메일</label>
+                <input type="email" id="signupEmail" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label>비밀번호</label>
+                <input type="password" id="signupPassword" placeholder="6자 이상 입력하세요">
+            </div>
+            <div class="form-group">
+                <label>비밀번호 확인</label>
+                <input type="password" id="signupPasswordConfirm" placeholder="비밀번호를 다시 입력하세요">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('signupModal')">취소</button>
+                <button class="btn btn-primary" onclick="signup()">가입하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Article Modal -->
+    <div class="modal" id="newArticleModal">
+        <div class="modal-content">
+            <h2>새 문서 만들기</h2>
+            <div class="form-group">
+                <label>문서 제목</label>
+                <input type="text" id="articleTitle" placeholder="문서 제목을 입력하세요">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('newArticleModal')">취소</button>
+                <button class="btn btn-primary" onclick="startEditing()">작성 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtilGMv6FL5PdF2PwvA2WO56C5LSt9HSc",
+            authDomain: "bridgewikiproject.firebaseapp.com",
+            projectId: "bridgewikiproject",
+            storageBucket: "bridgewikiproject.firebasestorage.app",
+            messagingSenderId: "175986123892",
+            appId: "1:175986123892:web:b9ecae67a408bba18bdd21"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global variables
+        window.auth = auth;
+        window.db = db;
+        window.currentUser = null;
+        window.currentArticle = null;
+        window.articles = [];
+        window.unsubscribeArticles = null;
+
+        // Auth state observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.currentUser = user;
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('usernameDisplay').textContent = user.email.split('@')[0];
+                logActivity('login', 'user', user.uid, user.email);
+            } else {
+                window.currentUser = null;
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userInfo').style.display = 'none';
+            }
+            loadArticles();
+        });
+
+        // Load articles with real-time updates
+        async function loadArticles() {
+            if (window.unsubscribeArticles) {
+                window.unsubscribeArticles();
+            }
+
+            const articlesRef = collection(db, 'articles');
+            const q = query(articlesRef, orderBy('createdAt', 'desc'));
+
+            window.unsubscribeArticles = onSnapshot(q, (snapshot) => {
+                window.articles = [];
+                snapshot.forEach((doc) => {
+                    window.articles.push({ id: doc.id, ...doc.data() });
+                });
+                updateUI();
+            });
+        }
+
+        window.loadArticles = loadArticles;
+
+        // Signup
+        window.signup = async function() {
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupPasswordConfirm').value;
+
+            if (!email || !password) {
+                showToast('모든 필드를 입력해주세요', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('비밀번호는 6자 이상이어야 합니다', 'error');
+                return;
+            }
+
+            if (password !== confirm) {
+                showToast('비밀번호가 일치하지 않습니다', 'error');
+                return;
+            }
+
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                closeModal('signupModal');
+                showToast('회원가입이 완료되었습니다!');
+            } catch (error) {
+                console.error('Signup error:', error);
+                if (error.code === 'auth/email-already-in-use') {
+                    showToast('이미 사용 중인 이메일입니다', 'error');
+                } else {
+                    showToast('회원가입 실패: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // Login
+        window.login = async function() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showToast('이메일과 비밀번호를 입력해주세요', 'error');
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                closeModal('loginModal');
+                showToast('로그인되었습니다!');
+            } catch (error) {
+                console.error('Login error:', error);
+                if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                    showToast('이메일 또는 비밀번호가 잘못되었습니다', 'error');
+                } else {
+                    showToast('로그인 실패: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // Logout
+        window.logout = async function() {
+            try {
+                await signOut(auth);
+                showToast('로그아웃되었습니다');
+                showWelcome();
+            } catch (error) {
+                console.error('Logout error:', error);
+                showToast('로그아웃 실패', 'error');
+            }
+        };
+
+        // Create new article
+        window.createNewArticle = function() {
+            if (!window.currentUser) {
+                showToast('로그인이 필요합니다', 'error');
+                showLogin();
+                return;
+            }
+            document.getElementById('newArticleModal').classList.add('active');
+        };
+
+        window.startEditing = function() {
+            const title = document.getElementById('articleTitle').value.trim();
+            if (!title) {
+                showToast('제목을 입력해주세요', 'error');
+                return;
+            }
+
+            // Check if article already exists
+            const existing = window.articles.find(a => a.title === title);
+            if (existing) {
+                showToast('이미 존재하는 문서 제목입니다', 'error');
+                return;
+            }
+
+            closeModal('newArticleModal');
+            showEditor({ title, content: '', categories: ['일반'], author: window.currentUser.email });
+        };
+
+        window.showEditor = function(article) {
+            window.currentArticle = article;
+
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">${article.title}</h1>
+                    <div class="article-meta">
+                        <span>작성자: ${article.author}</span>
+                    </div>
+                </div>
+                <div class="editor active">
+                    <textarea id="editorContent" placeholder="문서 내용을 입력하세요...
+
+위키 문법:
+== 제목 ==
+=== 부제목 ===
+**굵게**
+//기울임//
+[[링크]]
+
+카테고리를 추가하려면 하단에서 입력하세요.">${article.content || ''}</textarea>
+                    
+                    <div style="margin-top: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">카테고리 (쉼표로 구분)</label>
+                        <input type="text" id="categoriesInput" value="${(article.categories || ['일반']).join(', ')}" 
+                               style="width: 100%; padding: 0.7rem; border: 2px solid var(--border); border-radius: 6px; font-family: 'Noto Sans KR', sans-serif;">
+                    </div>
+
+                    <div class="editor-actions">
+                        <button class="btn btn-primary" onclick="saveArticle()">저장하기</button>
+                        <button class="btn btn-outline" onclick="cancelEdit()">취소</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.saveArticle = async function() {
+            if (!window.currentUser) {
+                showToast('로그인이 필요합니다', 'error');
+                return;
+            }
+
+            const content = document.getElementById('editorContent').value;
+            const categoriesStr = document.getElementById('categoriesInput').value;
+            const categories = categoriesStr.split(',').map(c => c.trim()).filter(c => c);
+
+            try {
+                if (window.currentArticle.id) {
+                    // Update existing
+                    const articleRef = doc(db, 'articles', window.currentArticle.id);
+                    await updateDoc(articleRef, {
+                        content,
+                        categories: categories.length > 0 ? categories : ['일반'],
+                        modifiedAt: serverTimestamp(),
+                        modifiedBy: window.currentUser.email
+                    });
+                    await logActivity('update', 'article', window.currentArticle.id, window.currentArticle.title);
+                    showToast('문서가 수정되었습니다!');
+                } else {
+                    // Create new
+                    const docRef = await addDoc(collection(db, 'articles'), {
+                        title: window.currentArticle.title,
+                        content,
+                        categories: categories.length > 0 ? categories : ['일반'],
+                        author: window.currentUser.email,
+                        createdAt: serverTimestamp(),
+                        modifiedAt: serverTimestamp()
+                    });
+                    await logActivity('create', 'article', docRef.id, window.currentArticle.title);
+                    showToast('문서가 생성되었습니다!');
+                }
+                
+                viewArticle(window.currentArticle.title);
+            } catch (error) {
+                console.error('Save error:', error);
+                showToast('저장 실패: ' + error.message, 'error');
+            }
+        };
+
+        window.cancelEdit = function() {
+            if (window.currentArticle && window.currentArticle.id) {
+                viewArticle(window.currentArticle.title);
+            } else {
+                showWelcome();
+            }
+        };
+
+        window.viewArticle = async function(title) {
+            const article = window.articles.find(a => a.title === title);
+            if (!article) {
+                showToast('문서를 찾을 수 없습니다', 'error');
+                return;
+            }
+
+            window.currentArticle = article;
+            const rendered = renderWikiText(article.content);
+
+            const createdDate = article.createdAt ? new Date(article.createdAt.seconds * 1000).toLocaleString('ko-KR') : '알 수 없음';
+            const modifiedDate = article.modifiedAt ? new Date(article.modifiedAt.seconds * 1000).toLocaleString('ko-KR') : null;
+
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">${article.title}</h1>
+                    <div class="article-meta">
+                        <span>작성자: ${article.author}</span>
+                        <span>작성일: ${createdDate}</span>
+                        ${modifiedDate ? `<span>최종 수정: ${modifiedDate} (${article.modifiedBy})</span>` : ''}
+                    </div>
+                </div>
+                <div class="article-actions">
+                    ${window.currentUser ? `<button class="action-btn" onclick="editArticle('${article.title}')">편집</button>` : ''}
+                    ${window.currentUser ? `<button class="action-btn" onclick="deleteArticle('${article.id}', '${article.title}')">삭제</button>` : ''}
+                </div>
+                <div class="article-content">
+                    ${rendered || '<p>내용이 없습니다. 편집하여 내용을 추가하세요.</p>'}
+                </div>
+            `;
+
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.editArticle = function(title) {
+            if (!window.currentUser) {
+                showToast('로그인이 필요합니다', 'error');
+                showLogin();
+                return;
+            }
+
+            const article = window.articles.find(a => a.title === title);
+            if (article) {
+                showEditor(article);
+            }
+        };
+
+        window.deleteArticle = async function(id, title) {
+            if (!window.currentUser) {
+                showToast('로그인이 필요합니다', 'error');
+                return;
+            }
+
+            if (!confirm('정말 이 문서를 삭제하시겠습니까?')) return;
+
+            try {
+                await deleteDoc(doc(db, 'articles', id));
+                await logActivity('delete', 'article', id, title);
+                showToast('문서가 삭제되었습니다');
+                showWelcome();
+            } catch (error) {
+                console.error('Delete error:', error);
+                showToast('삭제 실패: ' + error.message, 'error');
+            }
+        };
+
+        // Activity logging
+        async function logActivity(action, targetType, targetId, targetTitle, details = {}) {
+            if (!window.currentUser) return;
+
+            try {
+                await addDoc(collection(db, 'activity_logs'), {
+                    username: window.currentUser.email,
+                    action,
+                    targetType,
+                    targetId,
+                    targetTitle,
+                    details,
+                    timestamp: serverTimestamp()
+                });
+            } catch (error) {
+                console.error('Log error:', error);
+            }
+        }
+
+        window.logActivity = logActivity;
+
+        // Show activity logs
+        window.showActivityLogs = async function() {
+            try {
+                const logsRef = collection(db, 'activity_logs');
+                const q = query(logsRef, orderBy('timestamp', 'desc'), limit(50));
+                const snapshot = await getDocs(q);
+
+                const logs = [];
+                snapshot.forEach((doc) => {
+                    logs.push({ id: doc.id, ...doc.data() });
+                });
+
+                const actionNames = {
+                    'create': '생성',
+                    'update': '수정',
+                    'delete': '삭제',
+                    'login': '로그인'
+                };
+
+                const html = `
+                    <div class="article-header">
+                        <h1 class="article-title">활동 로그</h1>
+                        <div class="article-meta">
+                            <span>최근 ${logs.length}개의 활동</span>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        ${logs.map(log => {
+                            const timestamp = log.timestamp ? new Date(log.timestamp.seconds * 1000).toLocaleString('ko-KR') : '알 수 없음';
+                            return `
+                                <div style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                                        <div>
+                                            <strong>${log.username}</strong>님이 
+                                            <strong style="color: var(--primary);">${log.targetTitle || log.targetId}</strong>을(를) 
+                                            <strong>${actionNames[log.action] || log.action}</strong>했습니다
+                                        </div>
+                                        <span style="color: var(--text-light); font-size: 0.9rem;">${timestamp}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') || '<p>활동 로그가 없습니다.</p>'}
+                    </div>
+                `;
+
+                document.getElementById('mainContent').innerHTML = html;
+            } catch (error) {
+                console.error('Load logs error:', error);
+                showToast('로그를 불러오는데 실패했습니다', 'error');
+            }
+        };
+
+        // Wiki text rendering
+        function renderWikiText(text) {
+            if (!text) return '';
+
+            let html = text;
+
+            html = html.replace(/===\s*(.+?)\s*===/g, '<h3>$1</h3>');
+            html = html.replace(/==\s*(.+?)\s*==/g, '<h2>$1</h2>');
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\/\/(.+?)\/\//g, '<em>$1</em>');
+            html = html.replace(/\[\[(.+?)\]\]/g, (match, title) => {
+                return `<a href="#" onclick="viewArticle('${title}'); return false;">${title}</a>`;
+            });
+
+            html = html.split('\n\n').map(p => p.trim() ? `<p>${p.replace(/\n/g, '<br>')}</p>` : '').join('');
+
+            return html;
+        }
+
+        window.renderWikiText = renderWikiText;
+
+        // Search
+        window.searchArticles = function(event) {
+            if (event.key !== 'Enter') return;
+
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) return;
+
+            const results = window.articles.filter(a => 
+                a.title.toLowerCase().includes(query) || 
+                (a.content && a.content.toLowerCase().includes(query))
+            );
+
+            if (results.length === 1) {
+                viewArticle(results[0].title);
+            } else if (results.length > 1) {
+                showSearchResults(results, query);
+            } else {
+                showToast('검색 결과가 없습니다', 'error');
+            }
+        };
+
+        function showSearchResults(results, query) {
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">검색 결과: "${query}"</h1>
+                    <div class="article-meta">
+                        <span>${results.length}개의 문서를 찾았습니다</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    ${results.map(a => `
+                        <div style="padding: 1rem; border-bottom: 1px solid var(--border); cursor: pointer;" onclick="viewArticle('${a.title}')">
+                            <h3 style="color: var(--primary); margin-bottom: 0.5rem;">${a.title}</h3>
+                            <p style="color: var(--text-light); margin: 0;">${(a.content || '').substring(0, 150)}...</p>
+                            <div style="margin-top: 0.5rem;">
+                                ${(a.categories || []).map(c => `<span class="category-tag">${c}</span>`).join(' ')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        }
+
+        window.showSearchResults = showSearchResults;
+
+        // Navigation
+        window.showWelcome = function() {
+            const recentArticles = window.articles.slice(0, 5);
+            
+            const html = `
+                <div class="welcome-screen">
+                    <h1>브릿지위키에 오신 것을 환영합니다</h1>
+                    <p>모두가 함께 만들어가는 지식의 다리</p>
+                    ${window.currentUser ? 
+                        `<button class="btn btn-primary" onclick="createNewArticle()" style="font-size: 1.1rem; padding: 0.8rem 2rem;">새 문서 만들기</button>` :
+                        `<button class="btn btn-primary" onclick="showSignup()" style="font-size: 1.1rem; padding: 0.8rem 2rem;">시작하기</button>`
+                    }
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>📝 문서 작성</h3>
+                            <p>쉽고 직관적인 위키 문법으로 문서를 작성하세요</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔍 강력한 검색</h3>
+                            <p>원하는 정보를 빠르게 찾아보세요</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🏷️ 카테고리</h3>
+                            <p>주제별로 체계적으로 정리된 지식</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>☁️ 실시간 동기화</h3>
+                            <p>Firebase로 모든 사용자와 실시간 공유</p>
+                        </div>
+                    </div>
+
+                    ${recentArticles.length > 0 ? `
+                        <div style="margin-top: 3rem;">
+                            <h2 style="margin-bottom: 1rem;">최근 문서</h2>
+                            <div style="display: grid; gap: 1rem;">
+                                ${recentArticles.map(a => {
+                                    const date = a.createdAt ? new Date(a.createdAt.seconds * 1000).toLocaleDateString('ko-KR') : '알 수 없음';
+                                    return `
+                                        <div style="background: var(--bg); padding: 1rem; border-radius: 8px; text-align: left; cursor: pointer;" onclick="viewArticle('${a.title}')">
+                                            <h3 style="color: var(--primary); margin-bottom: 0.3rem;">${a.title}</h3>
+                                            <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">${date}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.showAllArticles = function() {
+            const sorted = [...window.articles].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">모든 문서</h1>
+                    <div class="article-meta">
+                        <span>총 ${window.articles.length}개의 문서</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    ${sorted.map(a => `
+                        <div style="padding: 0.8rem; border-bottom: 1px solid var(--border);">
+                            <a href="#" onclick="viewArticle('${a.title}'); return false;" style="font-size: 1.1rem;">${a.title}</a>
+                            <div style="margin-top: 0.3rem;">
+                                ${(a.categories || []).map(c => `<span class="category-tag">${c}</span>`).join(' ')}
+                            </div>
+                        </div>
+                    `).join('') || '<p>아직 문서가 없습니다.</p>'}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.showRecentChanges = function() {
+            const sorted = [...window.articles].sort((a, b) => {
+                const aTime = (a.modifiedAt || a.createdAt)?.seconds || 0;
+                const bTime = (b.modifiedAt || b.createdAt)?.seconds || 0;
+                return bTime - aTime;
+            });
+
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">최근 변경</h1>
+                    <div class="article-meta">
+                        <span>최근 수정된 문서들</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    ${sorted.map(a => {
+                        const timestamp = a.modifiedAt || a.createdAt;
+                        const date = timestamp ? new Date(timestamp.seconds * 1000).toLocaleString('ko-KR') : '알 수 없음';
+                        const action = a.modifiedAt ? '수정' : '작성';
+                        const user = a.modifiedBy || a.author;
+                        
+                        return `
+                            <div style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                <a href="#" onclick="viewArticle('${a.title}'); return false;" style="font-size: 1.1rem;">${a.title}</a>
+                                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.3rem;">
+                                    ${action}: ${date} (${user})
+                                </div>
+                            </div>
+                        `;
+                    }).join('') || '<p>아직 변경 내역이 없습니다.</p>'}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.showCategories = function() {
+            const categoryMap = {};
+            window.articles.forEach(a => {
+                (a.categories || ['일반']).forEach(c => {
+                    if (!categoryMap[c]) categoryMap[c] = [];
+                    categoryMap[c].push(a);
+                });
+            });
+
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">카테고리</h1>
+                    <div class="article-meta">
+                        <span>${Object.keys(categoryMap).length}개의 카테고리</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    ${Object.entries(categoryMap).map(([cat, arts]) => `
+                        <div style="margin-bottom: 2rem;">
+                            <h2>${cat}</h2>
+                            <div style="display: grid; gap: 0.5rem;">
+                                ${arts.map(a => `
+                                    <a href="#" onclick="viewArticle('${a.title}'); return false;">${a.title}</a>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('') || '<p>카테고리가 없습니다.</p>'}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        window.showRandomArticle = function() {
+            if (window.articles.length === 0) {
+                showToast('문서가 없습니다', 'error');
+                return;
+            }
+            const random = window.articles[Math.floor(Math.random() * window.articles.length)];
+            viewArticle(random.title);
+        };
+
+        function updateUI() {
+            // Update categories
+            const allCategories = new Set();
+            window.articles.forEach(a => (a.categories || ['일반']).forEach(c => allCategories.add(c)));
+            document.getElementById('categoryList').innerHTML = 
+                Array.from(allCategories).map(c => 
+                    `<span class="category-tag" onclick="filterByCategory('${c}')">${c}</span>`
+                ).join('') || '<span class="category-tag">일반</span>';
+
+            // Update recent changes
+            const recent = [...window.articles]
+                .sort((a, b) => {
+                    const aTime = (a.modifiedAt || a.createdAt)?.seconds || 0;
+                    const bTime = (b.modifiedAt || b.createdAt)?.seconds || 0;
+                    return bTime - aTime;
+                })
+                .slice(0, 5);
+
+            document.getElementById('recentChanges').innerHTML = recent.length > 0 ?
+                recent.map(a => {
+                    const timestamp = a.modifiedAt || a.createdAt;
+                    const date = timestamp ? new Date(timestamp.seconds * 1000).toLocaleString('ko-KR') : '알 수 없음';
+                    return `
+                        <li>
+                            <a onclick="viewArticle('${a.title}')">${a.title}</a>
+                            <span class="recent-time">${date}</span>
+                        </li>
+                    `;
+                }).join('') :
+                '<li>아직 변경 내역이 없습니다.</li>';
+        }
+
+        window.updateUI = updateUI;
+
+        window.filterByCategory = function(category) {
+            const filtered = window.articles.filter(a => (a.categories || ['일반']).includes(category));
+            const html = `
+                <div class="article-header">
+                    <h1 class="article-title">카테고리: ${category}</h1>
+                    <div class="article-meta">
+                        <span>${filtered.length}개의 문서</span>
+                    </div>
+                </div>
+                <div class="article-content">
+                    ${filtered.map(a => `
+                        <div style="padding: 1rem; border-bottom: 1px solid var(--border); cursor: pointer;" onclick="viewArticle('${a.title}')">
+                            <h3 style="color: var(--primary); margin-bottom: 0.3rem;">${a.title}</h3>
+                            <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">${(a.content || '').substring(0, 100)}...</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        };
+
+        // Utilities
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.remove('active');
+        };
+
+        window.showLogin = function() {
+            document.getElementById('loginModal').classList.add('active');
+        };
+
+        window.showSignup = function() {
+            closeModal('loginModal');
+            document.getElementById('signupModal').classList.add('active');
+        };
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast active' + (type === 'error' ? ' error' : '');
+            setTimeout(() => toast.classList.remove('active'), 3000);
+        }
+
+        window.showToast = showToast;
+    </script>
+</body>
+</html>
